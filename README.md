@@ -1,27 +1,58 @@
-# Zippto Night Owl
+# Zippto Night Owl | Should midnight delivery continue?
 
-**End the blanket fee waiver and narrow the pilot.** Night deliveries lost INR 631,513 over eight weeks. The fee waiver increased orders per assigned user by 14.855% and reduced night contribution by INR 12.48 per user. The experiment isolates the effect of pricing. Both groups had night access.
+**Restore the ₹25 fee and narrow the pilot.** Over eight weeks, 29,343 night deliveries lost **₹6.32 lakh** after store costs. Free delivery increased night orders per assigned user by **14.855%** but reduced night contribution by **₹12.48 per assigned user**. Both groups could order at night, so the experiment measures the effect of the fee. The effect of closing stores remains uncertain.
 
-- [CFO memo and full report](report.pdf) covers the decision, unit economics, randomized test, forecast, audit and answer table.
-- [12 answers with executable queries](results/answers.md) use [clean.sql](clean.sql) followed by [answers.sql](answers.sql) in the same DuckDB session.
-- [City economics](results/city.csv), [hour by city](results/hr.csv), [store economics](results/store_id.csv), [arm accounting](results/experiment_group.csv), [experiment intervals](results/experiment.csv), [quality checks](results/audit.csv) and [forecast](results/forecast.csv) are machine-readable.
+[Read the CFO memo and report](report.pdf) · [Check all 12 answers and SQL](results/answers.md) · [Rehearse the five-minute walkthrough](WALKTHROUGH.md)
 
-## Dashboard
+## What drove the loss?
 
-Run `./dashboard.ps1` in PowerShell on this machine and visit [localhost](http://127.0.0.1:8517). If already running, use the link directly. The server listens only on loopback. No public deployment has been made.
+Across four cities from 28 September to 22 November 2026, nights accounted for 16.89% of deliveries. Night covers 00:00 inclusive to 04:00 exclusive IST.
 
-The default view shows all eight launch weeks and the night band. Filter by city, band, assignment, store and week. Pick a KPI for trends, compare groups, drill down by store or hour, and export a CSV. Ask the data is a local keyword interface for one KPI and optional grouping. The experiment tab always uses the full assigned cohort. The included extract replaces customer IDs with surrogate integers to count repeat buyers and omits timestamps, rider and order IDs. Treat this as pseudonymous order data.
+| Metric | Night | Day |
+|---|---:|---:|
+| Delivered orders | 29,343 | 144,383 |
+| Average basket | ₹475.08 | ₹575.30 |
+| Revenue per order after discounts and fees | ₹113.71 | ₹138.99 |
+| Rider and packaging per order | ₹65.00 | ₹41.81 |
+| Additional store cost per order | ₹70.23 | ₹0.00 |
+| **Contribution per order** | **−₹21.52** | **+₹97.17** |
+| On time | 80.31% | 66.58% |
+| Refunded share of GMV | 2.72% | 1.81% |
 
-## Reproduce with Python 3.11
+The average night order left ₹48.71 to cover staffing. A ₹2,300 shift needed **48 whole orders** at that mix and averaged **32.75**. Bengaluru came closest to break-even at −₹1.77 per order. Hyderabad lost the most per order at −₹52.14. Gurugram lost the most in total at ₹2.65 lakh.
 
-Install dependencies in a clean Python environment. The app can run from the included results alone.
+Keep a paid pilot in Bengaluru and Mumbai. Test fewer overnight shifts in Gurugram and Hyderabad where staffing costs can be saved. Track total contribution, delivery times and refunds for four weeks before expanding.
+
+## Did free delivery build a habit?
+
+The comparison includes all 42,000 assigned users, including users with zero orders. Differences are free delivery minus control over eight weeks.
+
+| Outcome | Effect | 95% confidence interval |
+|---|---:|---:|
+| Night orders per assigned user, relative lift | +14.855% | +10.09% to +19.83% |
+| Any night purchase | +0.35 percentage points | −0.43 to +1.14 points |
+| Night basket value | +₹0.99 | −₹4.21 to +₹6.19 |
+| Night contribution per assigned user | −₹12.48 | −₹14.16 to −₹10.80 |
+| Day and night contribution per assigned user | −₹7.47 | −₹13.77 to −₹1.16 |
+
+Of 8,968 night buyers, 7,687 ordered again. That 85.72% repeat rate describes buyers during the offer. The weekly difference between groups fell from 0.029 extra orders per assigned user to approximately zero in week eight. There is no post-offer observation period to establish lasting retention.
+
+## Explore the dashboard
+
+**Local version.** The repository includes the [Streamlit app](app.py) and its prepared data. No public deployment is linked. On the original Windows workspace, run `./dashboard.ps1` in PowerShell. In a fresh checkout with Python 3.11, run these commands from the project root in an activated environment.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8517
 ```
 
-To rebuild, unpack [v1.1](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) directly into `data/` and run from this directory.
+Open [the local dashboard](http://127.0.0.1:8517) while the server is running. The default view covers all eight night weeks. Select **CM / order** and compare **City**, then switch to **Total CM**. Filter by city, band, group, store or week and export the breakdown. Repeat is recalculated within the selection.
+
+**Ask the data** accepts keyword questions such as “margin by store”. Use the sidebar to specify locations and dates. **Experiment · full cohort** always uses the complete assignment population. The [dashboard extract](results/dashboard.parquet) uses surrogate buyer IDs and omits raw order IDs, rider IDs and exact timestamps. Treat it as pseudonymous data.
+
+## Reproduce and verify
+
+The dashboard runs from the included results. To rebuild the analysis, extract the [official v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) directly into `data/` so that `data/orders.csv` exists. Raw files are excluded from Git.
 
 ```sh
 python build.py
@@ -29,11 +60,12 @@ python report.py
 python test_app.py
 ```
 
-This workspace uses a project-local package target because Windows blocked the virtual environment launcher. For rebuilding here, set `$env:PYTHONPATH="$PWD\.packages"` and use `python3.11` for the commands above. The report combines reviewed v1.1 narrative with generated tables. Recheck the text and audit assertions for any new dataset.
+On the original Windows machine, set `$env:PYTHONPATH="$PWD\.packages"` and use `python3.11` for these commands. [build.py](build.py) checks counts, refund links, assignments, fee compliance and shift costs. [report.py](report.py) combines generated results with reviewed v1.1 commentary. [test_app.py](test_app.py) checks dashboard filters and chat. For SQL alone, run [clean.sql](clean.sql) and then [answers.sql](answers.sql) in one DuckDB session from the project root.
 
-## Interpretation
-
-- Midnight through 03:59:59 IST is night. Launch was 28 September 2026. Refunds reduce net GMV. The cost sheet computes revenue from discounted gross baskets plus fees. The report includes a refund sensitivity.
-- City, store and hour files show per-delivery amounts, except n and total_cm. The calendar charges every enabled store every night before dashboard filters. Store costs on empty nights would be retained at the store/date level without an order hour.
-- Free minus control effects use all 42,000 assignments. Shared store costs are held constant per assignee for inference. Accounting margins allocate costs per delivery inside each store-night.
-- Weekly comparisons are exploratory. The forecast uses a trailing four-week mean for unchanged coverage and fees. The report evaluates an alternative using the latest week and explains the limits.
+| Evidence | Where to look |
+|---|---|
+| Decision and cost calculation | [Report](report.pdf), pages 1–2 · [City](results/city.csv) · [Hour by city](results/hr.csv) · [Store](results/store_id.csv) |
+| Randomisation, weekly effects and daytime spillover | Report, pages 3–4 · [User-level comparisons](results/experiment.csv) · [Per-order accounting](results/experiment_group.csv) |
+| Four-week planning estimate under unchanged fees and coverage | Report, page 4 · [Forecast](results/forecast.csv) |
+| Cleaning and AI error verification | Report, page 5 · [Audit](results/audit.csv) · [Reproducible denominator check](WALKTHROUGH.md#reproduce-the-ai-error) |
+| All 12 questions | Report, pages 6–7 · [Answer table](results/answers.md) |
