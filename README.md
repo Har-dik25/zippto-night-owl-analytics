@@ -2,7 +2,7 @@
 
 **Restore the ₹25 fee and narrow the pilot.** Over eight weeks, 29,343 night deliveries lost **₹6.32 lakh** after store costs. Free delivery increased night orders per assigned user by **14.855%** but reduced night contribution by **₹12.48 per assigned user**. Both groups could order at night, so the experiment measures the effect of the fee. The effect of closing stores remains uncertain.
 
-[Read the CFO memo and report](report.pdf) · [Check all 12 answers and SQL](results/answers.md) · [Rehearse the five-minute walkthrough](WALKTHROUGH.md)
+**[Open the live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/)** · [Read the CFO memo and report](report.pdf) · [Check all 12 answers and SQL](results/answers.md) · [Rehearse the five-minute walkthrough](WALKTHROUGH.md)
 
 ## What drove the loss?
 
@@ -39,7 +39,9 @@ Of 8,968 night buyers, 7,687 ordered again. That 85.72% repeat rate describes bu
 
 ## Explore the dashboard
 
-**Local version.** The repository includes the [Streamlit app](app.py) and its prepared data. No public deployment is linked. On the original Windows workspace, run `./dashboard.ps1` in PowerShell. In a fresh checkout with Python 3.11, run these commands from the project root in an activated environment.
+The [public Streamlit dashboard](https://zippto-night-owl-har-dik25.streamlit.app/) opens without signing in. It runs [app.py](app.py) from the `main` branch using the prepared data in this repository.
+
+**Run locally.** On the original Windows workspace, run `./dashboard.ps1` in PowerShell. In a fresh checkout with Python 3.11, run these commands from the project root in an activated environment.
 
 ```sh
 python -m pip install -r requirements.txt
