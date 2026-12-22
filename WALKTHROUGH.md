@@ -1,10 +1,10 @@
 # Zippto Night Owl | Five-minute walkthrough
 
-[README](README.md) · [Report](report.pdf) · [Answer table](results/answers.md) · [Local dashboard](http://127.0.0.1:8517)
+[Live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/) · [README](README.md) · [Report](report.pdf) · [Answer table](results/answers.md)
 
 ## Before the demo
 
-Start the dashboard using the [setup instructions](README.md#explore-the-dashboard). Open the report, answer table and [cleaning SQL](clean.sql) in separate tabs. Set **Band** to **Night**, **City**, **Group** and **Store** to **All**, and **Launch week** to **1–8**. Check that the first card shows **29,343**. If the dashboard is unavailable, use report pages 1–5 in the order below.
+Open the live dashboard above or follow the [local setup instructions](README.md#quick-start). Open the report, answer table and [cleaning SQL](clean.sql) in separate tabs. Set **Band** to **Night**, **City**, **Group** and **Store** to **All**, and **Launch week** to **1–8**. Check that the first card shows **29,343**. If the dashboard is unavailable, use report pages 1–5 in the order below.
 
 ## 0:00–0:35 | Give the decision
 
