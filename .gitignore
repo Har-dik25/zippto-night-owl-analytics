@@ -1,4 +1,5 @@
 data/
+*.zip
 .packages/
 .venv/
 __pycache__/

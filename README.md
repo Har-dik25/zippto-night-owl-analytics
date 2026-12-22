@@ -52,7 +52,7 @@ Open [the local dashboard](http://127.0.0.1:8517) while the server is running. T
 
 ## Reproduce and verify
 
-The dashboard runs from the included results. To rebuild the analysis, extract the [official v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) directly into `data/` so that `data/orders.csv` exists. Raw files are excluded from Git.
+The dashboard runs from the included results. The [data folder](data/) contains the nine files from the [official v1.1 dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip). To rebuild the analysis, run these commands from the project root.
 
 ```sh
 python build.py
