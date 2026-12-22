@@ -64,7 +64,7 @@ def finish():
 start(1,"CFO memo     /     decision","End the blanket waiver. Narrow the pilot.")
 para("Restore the INR 25 night fee. Keep a paid test in Bengaluru and Mumbai. Consolidate overnight coverage in Gurugram and Hyderabad where shifts can be saved, then review four weeks of contribution and service levels before expanding.",13)
 box(40,y-4,520,76,ink)
-for x,num,label in [(55,"-631,513","NIGHT CONTRIBUTION"),(233,"+14.86%","ORDERS / USER LIFT"),(403,"-12.48","CM / USER EFFECT")]:
+for x,num,label in [(55,"-631,513","NIGHT CONTRIBUTION"),(233,"+14.855%","ORDERS / USER LIFT"),(403,"-12.48","CM / USER EFFECT")]:
     line(x,y+28,num,21,white,True)
     line(x,y+51,label,8,"#ACE1CF",True)
 y+=103
@@ -113,7 +113,7 @@ effects=list(csv.DictReader(open("results/experiment.csv")))
 headers=["Outcome","Free","Control","Effect","95% interval","p"]
 widths=[123,61,64,64,151,57]
 grid(headers,rows_for(range(2,13)),widths,22,9.5)
-para("Night conversion means any night order. Repeat here means two or more among all assigned users. Both use percentage points (pp). Orders per buyer conditions on conversion and can reflect selection. The primary frequency lift is 14.86% (log-ratio 95% interval 10.09% to 19.83%).",10)
+para("Night conversion means any night order. Repeat here means two or more among all assigned users. Both use percentage points (pp). Orders per buyer conditions on conversion and can reflect selection. The primary frequency lift is 14.855% (log-ratio 95% interval 10.09% to 19.83%).",10)
 para("Variable contribution excludes fixed capacity. For causal comparisons each assignee bears the same INR 49.07 of fixed costs. This holds the network constant. For accounting, store-night allocations give -32.91 per free order and -8.31 per control order. Shared shifts make those allocations dependent on other users' orders.",10)
 para("Two-sided large-sample tests use independent user totals, arm-specific variances and 1.96 standard errors. AOV and other ratios use user-level delta-method errors. Secondary comparisons are exploratory, without multiplicity adjustment. Shared capacity could create spillovers.",10,muted)
 finish()

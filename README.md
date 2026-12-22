@@ -1,6 +1,6 @@
 # Zippto Night Owl
 
-**End the blanket fee waiver and narrow the pilot.** Night deliveries lost INR 631,513 over eight weeks. The fee waiver increased orders per assigned user by 14.86% and reduced night contribution by INR 12.48 per user. The experiment isolates the effect of pricing. Both groups had night access.
+**End the blanket fee waiver and narrow the pilot.** Night deliveries lost INR 631,513 over eight weeks. The fee waiver increased orders per assigned user by 14.855% and reduced night contribution by INR 12.48 per user. The experiment isolates the effect of pricing. Both groups had night access.
 
 - [CFO memo and full report](report.pdf) covers the decision, unit economics, randomized test, forecast, audit and answer table.
 - [12 answers with executable queries](results/answers.md) use [clean.sql](clean.sql) followed by [answers.sql](answers.sql) in the same DuckDB session.
