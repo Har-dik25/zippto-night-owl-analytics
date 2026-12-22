@@ -4,7 +4,7 @@
 
 India AI Open · Round 2 · Data Analyst · Four cities · 3 August–22 November 2026
 
-**[Open the live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/)** &nbsp;·&nbsp; **[Read the CFO memo and report](report.pdf)** &nbsp;·&nbsp; **[View all 12 answers and SQL](results/answers.md)** &nbsp;·&nbsp; [Five-minute walkthrough](WALKTHROUGH.md)
+**[Open the live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/)** &nbsp;·&nbsp; **[Read the CFO memo and report](Zippto-Night-Owl-Report.pdf)** &nbsp;·&nbsp; **[View all 12 answers and SQL](results/answers.md)** &nbsp;·&nbsp; [Five-minute walkthrough](WALKTHROUGH.md)
 
 ## Executive summary
 
@@ -126,7 +126,7 @@ For the four weeks starting **23 November, 30 November, 7 December and 14 Decemb
 
 The recent weekly range of 3,538–3,637 gives planning scenarios. In four rolling one-week tests, using only the previous week produced a lower mean absolute error than the four-week average (55 versus 89 orders). The average smooths staffing plans, but the short history limits confidence. Reforecast after any fee or coverage change.
 
-[Download the four-week forecast](results/forecast.csv) · [Review the assumptions on page 4](report.pdf)
+[Download the four-week forecast](results/forecast.csv) · [Review the assumptions on page 4](Zippto-Night-Owl-Report.pdf)
 
 ## Data quality
 
@@ -158,7 +158,7 @@ The [v1.1 source files](data/) span 3 August–22 November 2026. The pipeline us
 
 | Purpose | Files |
 |---|---|
-| Decision and presentation | [Seven-page report](report.pdf) · [Walkthrough and reviewer questions](WALKTHROUGH.md) |
+| Decision and presentation | [Seven-page report](Zippto-Night-Owl-Report.pdf) · [Walkthrough and reviewer questions](WALKTHROUGH.md) |
 | Raw inputs | [Dataset guide](data/README.md) · [Orders](data/orders.csv) · [Customers](data/customers.csv) · [Assignment](data/experiment_assignment.csv) · [Stores](data/stores.csv) · [Riders](data/riders.csv) |
 | SQL analysis | [Cleaning and accounting](clean.sql) · [12 queries](answers.sql) · [Answers alongside SQL](results/answers.md) |
 | Analysis and reporting | [Python pipeline](build.py) · [PDF generator](report.py) · [Generated tables](results/) |

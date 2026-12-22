@@ -12,7 +12,7 @@ rust="#BB452D"
 muted="#49616D"
 pale="#EBF5F2"
 white="#FFFFFF"
-c=Canvas("report.pdf",pagesize=(600,840))
+c=Canvas("Zippto-Night-Owl-Report.pdf",pagesize=(600,840))
 c.setTitle("Zippto | The economics of midnight delivery")
 def box(x,y,w,h,color):
     c.setFillColor(HexColor(color))

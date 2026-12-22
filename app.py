@@ -167,8 +167,8 @@ with st.sidebar:
     st.caption(dates + " · IST")
     st.button("Reset filters", on_click=reset_filters, width="stretch")
     st.divider()
-    st.download_button("Download CFO report", Path("report.pdf").read_bytes(),
-                       "Zippto-report.pdf", "application/pdf", width="stretch")
+    st.download_button("Download CFO report", Path("Zippto-Night-Owl-Report.pdf").read_bytes(),
+                       "Zippto-Night-Owl-Report.pdf", "application/pdf", width="stretch")
     st.caption("Night covers 00:00–03:59 IST. All amounts are in INR. ₹1L = ₹100,000.")
     st.link_button("View SQL and answers ↗",
         "https://github.com/Har-dik25/zippto-night-owl-analytics/blob/main/results/answers.md",

@@ -1,6 +1,6 @@
 # Zippto Night Owl | Five-minute walkthrough
 
-[Live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/) · [README](README.md) · [Report](report.pdf) · [Answer table](results/answers.md)
+[Live dashboard](https://zippto-night-owl-har-dik25.streamlit.app/) · [README](README.md) · [Report](Zippto-Night-Owl-Report.pdf) · [Answer table](results/answers.md)
 
 ## Before the demo
 
