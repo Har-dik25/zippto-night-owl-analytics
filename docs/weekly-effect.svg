@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 394" width="960" height="394" role="img" aria-labelledby="title desc">
+<title id="title">The free delivery advantage faded over eight weeks</title>
+<desc id="desc">Extra weekly night orders per 1,000 assigned users, free delivery minus control. The estimate drops from 29 in week one to nearly zero in week eight. The last two 95% confidence intervals include zero.</desc>
+<rect width="960" height="394" rx="14" fill="#102d38"/>
+<g font-family="Arial, sans-serif" fill="#f7fbfa">
+<text x="35" y="43" font-weight="bold" font-size="25">Extra night orders per 1,000 assigned users</text>
+<text x="35" y="72" font-size="17" fill="#c0d9de">Free delivery minus control  ·  Weekly estimates with 95% confidence intervals</text>
+<text x="67" y="140" font-size="16" text-anchor="end" fill="#c0d9de">30</text><path d="M82 134H924" stroke="#32505b" stroke-width="1"/>
+<text x="67" y="190" font-size="16" text-anchor="end" fill="#c0d9de">20</text><path d="M82 184H924" stroke="#32505b" stroke-width="1"/>
+<text x="67" y="240" font-size="16" text-anchor="end" fill="#c0d9de">10</text><path d="M82 234H924" stroke="#32505b" stroke-width="1"/>
+<text x="67" y="290" font-size="16" text-anchor="end" fill="#c0d9de">0</text><path d="M82 284H924" stroke="#abc3cc" stroke-width="2"/>
+<g transform="translate(118 0)" text-anchor="middle">
+<path d="M0 104.9V172.82 M-9 104.9h18 M-9 172.82h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="138.86" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="94.9" font-size="17" font-weight="bold">+29.0</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 1</text>
+</g>
+<g transform="translate(228 0)" text-anchor="middle">
+<path d="M0 144.05V209.45 M-9 144.05h18 M-9 209.45h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="176.75" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="134.05" font-size="17" font-weight="bold">+21.4</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 2</text>
+</g>
+<g transform="translate(338 0)" text-anchor="middle">
+<path d="M0 199.73V265.74 M-9 199.73h18 M-9 265.74h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="232.73" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="189.73" font-size="17" font-weight="bold">+10.3</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 3</text>
+</g>
+<g transform="translate(448 0)" text-anchor="middle">
+<path d="M0 195.57V258.43 M-9 195.57h18 M-9 258.43h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="227" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="185.57" font-size="17" font-weight="bold">+11.4</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 4</text>
+</g>
+<g transform="translate(558 0)" text-anchor="middle">
+<path d="M0 211.6V274.73 M-9 211.6h18 M-9 274.73h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="243.17" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="201.6" font-size="17" font-weight="bold">+8.2</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 5</text>
+</g>
+<g transform="translate(668 0)" text-anchor="middle">
+<path d="M0 201.14V264.94 M-9 201.14h18 M-9 264.94h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="233.04" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="191.14" font-size="17" font-weight="bold">+10.2</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 6</text>
+</g>
+<g transform="translate(778 0)" text-anchor="middle">
+<path d="M0 221.35V285.53 M-9 221.35h18 M-9 285.53h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="253.44" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="211.35" font-size="17" font-weight="bold">+6.1</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 7</text>
+</g>
+<g transform="translate(888 0)" text-anchor="middle">
+<path d="M0 252.66V315.58 M-9 252.66h18 M-9 315.58h18" stroke="#76dacc" stroke-width="3" fill="none"/>
+<circle cy="284.12" r="7" fill="#78efcf" stroke="#102d38" stroke-width="2"/>
+<text y="242.66" font-size="17" font-weight="bold">0.0</text>
+<text y="362" font-size="17" fill="#c0d9de">Week 8</text>
+</g>
+</g>
+</svg>
