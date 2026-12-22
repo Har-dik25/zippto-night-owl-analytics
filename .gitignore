@@ -1,0 +1,8 @@
+data/
+.packages/
+.venv/
+__pycache__/
+*.log
+*.png
+.dev*
+.streamlit/secrets.toml

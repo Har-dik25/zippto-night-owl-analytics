@@ -1,0 +1,22 @@
+check,rows_or_inr
+raw,340249.0
+unique IDs,336547.0
+unique normalized events,336547.0
+UTC flag mismatch,0.0
+raw city repairs,102359.0
+raw band changes,17710.0
+launch changes,201.0
+raw tests,917.0
+valid,335647.0
+cancelled,8661.0
+refunds,10005.0
+linked,10005.0
+bad facts,0.0
+delivered,316981.0
+users,42000.0
+assignments,42000.0
+nights,896.0
+idle,0.0
+night orders,29343.0
+allocated,2060800.0
+fee exceptions,0.0
