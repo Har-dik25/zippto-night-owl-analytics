@@ -38,7 +38,7 @@ Start the dashboard using the [setup instructions](README.md#explore-the-dashboa
 
 ## 3:00–4:10 | Separate repeat buying from the fee effect
 
-**Open Experiment · full cohort. Show the weekly lines, then the Frequency, Conversion pp and Night CM per user rows.**
+**Open Experiment. Show the weekly lines and confidence intervals, then the Night orders / user, Any night order and Night CM / user rows.**
 
 > Both groups could order at night. Randomisation changed the fee. I divided 15,754 orders by 21,098 free-delivery assignees and 13,589 by 20,902 control assignees. That gives 0.747 versus 0.650 orders per user. The relative lift was 14.855%, with a 95% interval from 10.09% to 19.83%.
 

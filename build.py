@@ -18,6 +18,7 @@ def save(name, frame):
 
 checks = {
  'raw': 'select count(*) from raw',
+ 'raw UTC': "select count(*) from raw where ends_with(created_at,'Z')",
  'unique IDs': 'select count(*) from dedup',
  'unique normalized events': 'select count(*) from (select distinct * exclude(city,source_system,created_at) from raw)',
  'UTC flag mismatch': "select count(*) from raw where (source_system='legacy_pos')!=ends_with(created_at,'Z')",
@@ -45,7 +46,7 @@ audit = {k:db.execute(q).fetchone()[0] for k,q in checks.items()}
 save('audit',pd.DataFrame(audit.items(),columns=['check','rows_or_inr']))
 assert db.execute('select count(*) from (select distinct * from raw)').fetchone()[0]==339116
 assert db.execute('select count(*) from panel where pre+freq+daytime=0').fetchone()[0]==1666
-assert list(audit.values())==[340249,336547,336547,0,102359,17710,201,917,335647,8661,10005,10005,0,316981,42000,42000,896,0,29343,2060800,0]
+assert list(audit.values())==[340249,102224,336547,336547,0,102359,17710,201,917,335647,8661,10005,10005,0,316981,42000,42000,896,0,29343,2060800,0]
 assert db.execute("select count(*),sum(freq),sum(daytime) from panel").fetchone()==(42000,29343,144383)
 assert db.execute("select count(*) from (select store_id,dt from post where band='Night' group by all having abs(sum(store_cost)-2300)>0.001)").fetchone()[0]==0
 answers=['# Answers | Zippto v1.1','', 'Run clean.sql first in DuckDB. Amounts in INR.','','|Question|Answer|SQL|','|---|---|---|']
@@ -102,8 +103,9 @@ contrast('AOV',p.basket,p.freq)
 contrast('Variable per order',p.variable,p.freq)
 contrast('Variable per user',p.variable)
 # Common fixed capacity, split equally per assignee for causal comparisons.
-contrast('Night CM per user',p.variable-2060800/len(p))
-contrast('All CM per user',p.total-2060800/len(p))
+fixed_per_user = db.execute("select sum(fixed) from nights").fetchone()[0] / len(p)
+contrast('Night CM per user',p.variable-fixed_per_user)
+contrast('All CM per user',p.total-fixed_per_user)
 contrast('Day orders',p.daytime)
 contrast('Day change',p.daytime-p.pre)
 for i in range(1,9):
@@ -119,6 +121,8 @@ save('forecast',pd.DataFrame({'week_start':pd.date_range('2026-11-23',periods=4,
     'current_mix':y[-4:].mean(),'low_scenario':min(y[-4:]),'high_scenario':max(y[-4:])}))
 db.execute("""copy (select city,store_id,experiment_group,wk,band,hr,
  dense_rank() over(order by hash(customer_id),customer_id) buyer,
- orders,gmv::double gmv,cm,timely,refund::double refund from post)
+ orders,gmv::double gmv,cm,timely,refund::double refund,
+ discount::double discount,delivery_fee::double fee,revenue,rider,pack,store_cost
+ from post)
  to 'results/dashboard.parquet' (format parquet,compression zstd)""")
 

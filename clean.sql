@@ -44,8 +44,9 @@ CREATE TABLE panel AS
 SELECT u.customer_id,u.city,u.experiment_group,
  count(*) FILTER(dt<'2026-09-28') AS pre,coalesce(sum(gmv) FILTER(dt<'2026-09-28'),0) AS pre_gmv,
  count(*) FILTER(dt>='2026-09-28' AND band='Day') AS daytime,
- count(*) FILTER(band='Night') AS freq,coalesce(sum(gmv) FILTER(band='Night'),0) AS basket,
- coalesce(sum(revenue-rider-pack) FILTER(band='Night'),0) AS variable,
+ count(*) FILTER(dt>='2026-09-28' AND band='Night') AS freq,
+ coalesce(sum(gmv) FILTER(dt>='2026-09-28' AND band='Night'),0) AS basket,
+ coalesce(sum(revenue-rider-pack) FILTER(dt>='2026-09-28' AND band='Night'),0) AS variable,
  coalesce(sum(revenue-rider-pack) FILTER(dt>='2026-09-28'),0) AS total
 FROM users u LEFT JOIN delivered USING(customer_id) GROUP BY ALL;
 

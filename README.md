@@ -34,7 +34,10 @@ India AI Open · Round 2 · Data Analyst · Four cities · 3 August–22 Novembe
 |---|---|
 | Where does each order lose the most? | In **Performance**, select **CM / order** and compare by **City**. Switch to **Total CM** to see how volume changes the ranking. |
 | Which shifts need attention? | Select a city, narrow the week range, then drill down by **Store** or **Hour**. Use **Export breakdown** to download the table. |
-| Did the fee waiver keep working? | Open **Experiment · full cohort**. The weekly chart and confidence intervals use all assigned users, independent of sidebar filters. |
+| Why is margin negative? | Open **Costs & hours** for the per-order waterfall and city-by-hour heatmap. Choose Night and both groups for shift break-even. |
+| Did the fee waiver keep working? | Open **Experiment**. The weekly charts and confidence intervals use all assigned users, independent of sidebar filters. |
+| What happens over the next four weeks? | **Forecast** separates observed weekly orders from the planning scenario for all cities. |
+| How did 340,249 records become 316,981 deliveries? | Open **Data quality** to reconcile the full dataset and download the audit. |
 | Can I ask a question? | In **Ask the data**, try `margin by store` or `orders by hour`. This keyword tool supports one metric and an optional grouping. Set city, band, group, store and weeks in the sidebar. |
 
 The dashboard recalculates repeat rate within the selected orders. It allocates fixed costs before applying filters, so selecting one group does not charge that group for the entire shift.
@@ -160,7 +163,7 @@ The [v1.1 source files](data/) span 3 August–22 November 2026. The pipeline us
 | SQL analysis | [Cleaning and accounting](clean.sql) · [12 queries](answers.sql) · [Answers alongside SQL](results/answers.md) |
 | Analysis and reporting | [Python pipeline](build.py) · [PDF generator](report.py) · [Generated tables](results/) |
 | Dashboard | [Streamlit app](app.py) · [Theme](.streamlit/config.toml) · [Prepared data](results/dashboard.parquet) · [Windows launcher](dashboard.ps1) |
-| Environment and checks | [Pinned dependencies](requirements.txt) · [Dashboard tests](test_app.py) |
+| Environment and checks | [Pinned dependencies](requirements.txt) · [Dashboard tests](test_app.py) · [Independent data checks](verify_dashboard.py) |
 
 **Tools.** Python 3.11 and DuckDB handle preparation and SQL. The analysis uses pandas, NumPy and SciPy for aggregation and statistical tests. PyArrow reads the Parquet extract. Streamlit and Plotly power the dashboard, and ReportLab produces the PDF.
 
@@ -197,12 +200,14 @@ Run these commands from the repository root with the environment active. The fir
 ```bash
 python build.py
 python report.py
+python verify_dashboard.py
 python test_app.py
 ```
 
 | Check | Expected result |
 |---|---|
 | Analysis assertions | 316,981 deliveries, 42,000 assignees, 896 shifts and ₹20,60,800 allocated |
+| Independent CSV reconciliation | Every dashboard row, buyer grouping, cost component, forecast and 15 displayed experiment comparisons checked against source data |
 | Dashboard default | 29,343 night orders, −₹21.52 CM per order and 85.72% repeat |
 | Dashboard filters | 5,061 Hyderabad night orders, 144,383 day orders and 2,287 free-delivery night orders in week one |
 
